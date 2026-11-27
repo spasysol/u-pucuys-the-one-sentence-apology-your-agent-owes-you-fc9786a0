@@ -62,7 +62,6 @@ def _write_output(path: str, line: str) -> None:
     """
     parent = os.path.dirname(path)
     os.makedirs(parent, exist_ok=True)
-    os.chmod(parent, 0o755)
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(line)
     os.chmod(path, 0o644)
